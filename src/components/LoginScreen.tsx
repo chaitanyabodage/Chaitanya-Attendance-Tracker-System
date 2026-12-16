@@ -112,7 +112,7 @@ export default function LoginScreen({ theme, onThemeChange }: LoginScreenProps) 
           </div>
           
           <h1 className="text-3xl font-extrabold text-white mb-2 tracking-tight">
-            {mode === 'register' ? 'Create your account' : 'Chaitanya Attendance Tracker'}
+            {mode === 'register' ? 'Create your account' : 'Smart Attendance Tracker'}
           </h1>
           <p className="text-slate-400 mb-6 font-medium">
             {mode === 'register'

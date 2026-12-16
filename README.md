@@ -1,4 +1,4 @@
-# Chaitanya Attendance Tracker
+# Smart Attendance Tracker
 
 The app uses React and Vite for its frontend, Firebase for sign-in and cloud data, and an Express server for local development. npm is the package manager.
 
