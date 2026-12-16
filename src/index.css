@@ -30,10 +30,15 @@
     --theme-gold: 212 175 91;
     --theme-amethyst: 125 86 153;
     --theme-emerald: 41 117 86;
-    --canvas-highlight: #141827;
-    --canvas-mid: #0a0d18;
-    --canvas-shadow: #06070d;
-    background: radial-gradient(ellipse at 50% 0%, var(--canvas-highlight) 0%, var(--canvas-mid) 48%, var(--canvas-shadow) 100%);
+    --canvas-highlight: #17233c;
+    --canvas-mid: #0b1120;
+    --canvas-shadow: #05070d;
+    background:
+      radial-gradient(ellipse 52% 62% at 8% 12%, rgb(var(--theme-sapphire) / 22%), transparent 82%),
+      radial-gradient(ellipse 45% 60% at 91% 86%, rgb(var(--theme-amethyst) / 18%), transparent 78%),
+      radial-gradient(ellipse 38% 45% at 84% 8%, rgb(var(--theme-gold) / 9%), transparent 80%),
+      linear-gradient(140deg, var(--canvas-highlight) 0%, var(--canvas-mid) 53%, var(--canvas-shadow) 100%);
+    background-attachment: fixed;
   }
 
   .luxury-canvas[data-theme="amethyst"] {
@@ -41,9 +46,9 @@
     --theme-gold: 226 184 112;
     --theme-amethyst: 171 116 205;
     --theme-emerald: 71 129 125;
-    --canvas-highlight: #1a1424;
-    --canvas-mid: #0d0a16;
-    --canvas-shadow: #06050b;
+    --canvas-highlight: #241735;
+    --canvas-mid: #110b1c;
+    --canvas-shadow: #07050d;
   }
 
   .luxury-canvas[data-theme="emerald"] {
@@ -51,9 +56,9 @@
     --theme-gold: 219 184 95;
     --theme-amethyst: 112 106 164;
     --theme-emerald: 51 142 101;
-    --canvas-highlight: #10201c;
-    --canvas-mid: #08120f;
-    --canvas-shadow: #040807;
+    --canvas-highlight: #123025;
+    --canvas-mid: #08170f;
+    --canvas-shadow: #040907;
   }
 
   .luxury-canvas[data-theme="rose-gold"] {
@@ -61,9 +66,9 @@
     --theme-gold: 230 180 120;
     --theme-amethyst: 177 112 138;
     --theme-emerald: 100 123 106;
-    --canvas-highlight: #201615;
-    --canvas-mid: #100c0e;
-    --canvas-shadow: #070607;
+    --canvas-highlight: #2b1b1d;
+    --canvas-mid: #150d10;
+    --canvas-shadow: #080608;
   }
 
   .theme-swatch {
