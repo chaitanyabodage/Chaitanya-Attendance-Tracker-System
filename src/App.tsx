@@ -13,8 +13,22 @@ import LoginScreen from './components/LoginScreen';
 import AmbientBackground from './components/AmbientBackground';
 import { auth, getUserDocument, syncUserDocument } from './lib/firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
+import { AppTheme } from './types';
+
+function isAppTheme(value: string | null): value is AppTheme {
+  return value === 'sapphire' || value === 'amethyst' || value === 'emerald' || value === 'rose-gold';
+}
 
 export default function App() {
+  const [theme, setTheme] = useState<AppTheme>(() => {
+    try {
+      const savedTheme = localStorage.getItem('attendance-theme');
+      return isAppTheme(savedTheme) ? savedTheme : 'sapphire';
+    } catch (error) {
+      console.warn('Could not load the saved theme:', error);
+      return 'sapphire';
+    }
+  });
   const [user, setUser] = useState<User | null>(null);
   const [authResolved, setAuthResolved] = useState(false);
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
@@ -41,14 +55,27 @@ export default function App() {
   const [records, setRecords] = useState<AttendanceRecord[]>(() => DEFAULT_RECORDS);
   const [schedule, setSchedule] = useState<DailySchedule[]>(() => createDefaultSchedule());
 
+  const handleThemeChange = (nextTheme: AppTheme) => {
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('attendance-theme', nextTheme);
+    } catch (error) {
+      console.warn('Could not save the selected theme:', error);
+    }
+  };
+
   // Handle Firebase Auth
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+      const isUnverifiedEmailUser = currentUser?.providerData.some(
+        ({ providerId }) => providerId === 'password'
+      ) && !currentUser.emailVerified;
+      const authenticatedUser = isUnverifiedEmailUser ? null : currentUser;
+      setUser(authenticatedUser);
       setLoadedUserId(null);
       setIsLoaded(false);
       setSyncStatus('loading');
-      setProfile(createDefaultProfile(currentUser));
+      setProfile(createDefaultProfile(authenticatedUser));
       setCourses([]);
       setRecords([]);
       setSchedule(
@@ -260,17 +287,23 @@ const handleResetAllData = async () => {
   }
 
   if (!user) {
-    return <LoginScreen />;
+    return <LoginScreen theme={theme} onThemeChange={handleThemeChange} />;
   }
 
   return (
-    <div className="luxury-canvas min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500/20 selection:text-indigo-300">
+    <div data-theme={theme} className="luxury-canvas min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500/20 selection:text-indigo-300">
       <AmbientBackground />
 
       <div className="relative z-10 flex-1 flex flex-col">
         {/* Navigation Floating Header */}
         <div className="py-6">
-          <Navbar currentTab={currentTab} setCurrentTab={setCurrentTab} syncStatus={syncStatus} />
+          <Navbar
+            currentTab={currentTab}
+            setCurrentTab={setCurrentTab}
+            syncStatus={syncStatus}
+            theme={theme}
+            onThemeChange={handleThemeChange}
+          />
         </div>
 
         {/* Dynamic Inner Tab Content */}

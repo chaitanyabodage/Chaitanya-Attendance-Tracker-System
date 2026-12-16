@@ -1,5 +1,15 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
+import {
+  createUserWithEmailAndPassword,
+  getAuth,
+  GoogleAuthProvider,
+  reload,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut as fbSignOut,
+  updateProfile,
+} from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { UserProfile, Course, AttendanceRecord, DailySchedule } from '../types';
@@ -11,13 +21,46 @@ export const auth = getAuth();
 export const provider = new GoogleAuthProvider();
 
 export const signInWithGoogle = async () => {
+  const result = await signInWithPopup(auth, provider);
+  return result.user;
+};
+
+export const registerWithEmail = async (name: string, email: string, password: string) => {
+  const normalizedName = name.trim();
+  if (normalizedName.length < 2 || normalizedName.length > 80) {
+    throw new Error('INVALID_NAME');
+  }
+  if (password.length < 12) {
+    throw new Error('PASSWORD_TOO_SHORT');
+  }
+
+  const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password);
   try {
-    const result = await signInWithPopup(auth, provider);
-    return result.user;
+    await updateProfile(user, { displayName: normalizedName });
+    await sendEmailVerification(user);
   } catch (error) {
-    console.error("Google Sign-In Error:", error);
+    await fbSignOut(auth).catch((signOutError) => {
+      console.error('Could not sign out after registration failed:', signOutError);
+    });
     throw error;
   }
+  await fbSignOut(auth);
+};
+
+export const signInWithEmail = async (email: string, password: string) => {
+  const { user } = await signInWithEmailAndPassword(auth, email.trim(), password);
+  await reload(user);
+
+  if (!user.emailVerified) {
+    try {
+      await sendEmailVerification(user);
+    } finally {
+      await fbSignOut(auth);
+    }
+    throw new Error('EMAIL_NOT_VERIFIED');
+  }
+
+  return user;
 };
 
 export const signOut = async () => {

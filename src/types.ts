@@ -32,3 +32,5 @@ export interface UserProfile {
   targetPercentage: number;
 }
 
+export type AppTheme = 'sapphire' | 'amethyst' | 'emerald' | 'rose-gold';
+

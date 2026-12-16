@@ -1,12 +1,16 @@
 import { Calendar, BookOpen, BarChart2, CheckSquare, Cloud, CloudOff, RefreshCw, User } from 'lucide-react';
+import ThemeSelector from './ThemeSelector';
+import { AppTheme } from '../types';
 
 interface NavbarProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
   syncStatus?: 'loading' | 'synced' | 'saving' | 'error';
+  theme: AppTheme;
+  onThemeChange: (theme: AppTheme) => void;
 }
 
-export default function Navbar({ currentTab, setCurrentTab, syncStatus }: NavbarProps) {
+export default function Navbar({ currentTab, setCurrentTab, syncStatus, theme, onThemeChange }: NavbarProps) {
   const tabs = [
     { id: 'dashboard', label: 'Dashboard', icon: BarChart2 },
     { id: 'logger', label: 'Daily Log', icon: CheckSquare },
@@ -84,6 +88,9 @@ export default function Navbar({ currentTab, setCurrentTab, syncStatus }: Navbar
 
         {/* CTA Launch Button / Mobile Indicator */}
         <div className="flex items-center space-x-3">
+          <div className="hidden md:block">
+            <ThemeSelector theme={theme} onThemeChange={onThemeChange} />
+          </div>
           <button
             onClick={() => setCurrentTab('logger')}
             className="relative overflow-hidden px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-indigo-500 hover:bg-indigo-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-indigo-500/20"
@@ -92,6 +99,10 @@ export default function Navbar({ currentTab, setCurrentTab, syncStatus }: Navbar
           </button>
         </div>
       </nav>
+
+      <div className="mt-3 flex justify-end md:hidden">
+        <ThemeSelector theme={theme} onThemeChange={onThemeChange} />
+      </div>
 
       {/* Mobile Nav Bar - Bottom aligned or simple horizontal scroll for mobile */}
       <div className="surface-3d md:hidden flex justify-around mt-3 bg-white/5 border border-white/10 rounded-2xl p-2 backdrop-blur-md shadow-xl">

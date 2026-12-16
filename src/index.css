@@ -26,7 +26,77 @@
 
 @layer components {
   .luxury-canvas {
-    background: radial-gradient(ellipse at 50% 0%, #141827 0%, #0a0d18 48%, #06070d 100%);
+    --theme-sapphire: 71 111 177;
+    --theme-gold: 212 175 91;
+    --theme-amethyst: 125 86 153;
+    --theme-emerald: 41 117 86;
+    --canvas-highlight: #141827;
+    --canvas-mid: #0a0d18;
+    --canvas-shadow: #06070d;
+    background: radial-gradient(ellipse at 50% 0%, var(--canvas-highlight) 0%, var(--canvas-mid) 48%, var(--canvas-shadow) 100%);
+  }
+
+  .luxury-canvas[data-theme="amethyst"] {
+    --theme-sapphire: 140 94 185;
+    --theme-gold: 226 184 112;
+    --theme-amethyst: 171 116 205;
+    --theme-emerald: 71 129 125;
+    --canvas-highlight: #1a1424;
+    --canvas-mid: #0d0a16;
+    --canvas-shadow: #06050b;
+  }
+
+  .luxury-canvas[data-theme="emerald"] {
+    --theme-sapphire: 57 133 131;
+    --theme-gold: 219 184 95;
+    --theme-amethyst: 112 106 164;
+    --theme-emerald: 51 142 101;
+    --canvas-highlight: #10201c;
+    --canvas-mid: #08120f;
+    --canvas-shadow: #040807;
+  }
+
+  .luxury-canvas[data-theme="rose-gold"] {
+    --theme-sapphire: 137 105 145;
+    --theme-gold: 230 180 120;
+    --theme-amethyst: 177 112 138;
+    --theme-emerald: 100 123 106;
+    --canvas-highlight: #201615;
+    --canvas-mid: #100c0e;
+    --canvas-shadow: #070607;
+  }
+
+  .theme-swatch {
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 2px solid rgb(255 255 255 / 20%);
+    border-radius: 9999px;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .theme-swatch:hover {
+    transform: scale(1.12);
+  }
+
+  .theme-swatch[aria-pressed="true"] {
+    border-color: rgb(255 255 255 / 95%);
+    box-shadow: 0 0 0 2px rgb(212 175 91 / 35%), 0 0 14px rgb(212 175 91 / 30%);
+  }
+
+  .theme-swatch--sapphire {
+    background: linear-gradient(135deg, #4770b5, #d4af5b);
+  }
+
+  .theme-swatch--amethyst {
+    background: linear-gradient(135deg, #895eaa, #e2b870);
+  }
+
+  .theme-swatch--emerald {
+    background: linear-gradient(135deg, #398d65, #dbb85f);
+  }
+
+  .theme-swatch--rose-gold {
+    background: linear-gradient(135deg, #b5708a, #e6b478);
   }
 
   .view-smooth {
@@ -109,11 +179,11 @@
   .ambient-wash {
     background: conic-gradient(
       from 210deg at 50% 50%,
-      rgb(58 82 132 / 10%),
-      rgb(220 190 130 / 7%),
-      rgb(104 77 130 / 9%),
-      rgb(39 105 81 / 7%),
-      rgb(58 82 132 / 10%)
+      rgb(var(--theme-sapphire) / 10%),
+      rgb(var(--theme-gold) / 7%),
+      rgb(var(--theme-amethyst) / 9%),
+      rgb(var(--theme-emerald) / 7%),
+      rgb(var(--theme-sapphire) / 10%)
     );
     filter: blur(80px);
     opacity: 0.6;
@@ -133,7 +203,7 @@
   .ambient-orb--sapphire {
     top: -22%;
     left: -14%;
-    background: radial-gradient(circle, rgb(71 111 177 / 30%), transparent 68%);
+    background: radial-gradient(circle, rgb(var(--theme-sapphire) / 30%), transparent 68%);
     --float-x: 9%;
     --float-y: -7%;
   }
@@ -141,7 +211,7 @@
   .ambient-orb--gold {
     right: -17%;
     bottom: -28%;
-    background: radial-gradient(circle, rgb(212 175 91 / 22%), transparent 68%);
+    background: radial-gradient(circle, rgb(var(--theme-gold) / 22%), transparent 68%);
     animation-delay: -9s;
     --float-x: -8%;
     --float-y: 8%;
@@ -151,7 +221,7 @@
     top: 24%;
     right: 12%;
     width: min(34vw, 30rem);
-    background: radial-gradient(circle, rgb(125 86 153 / 22%), transparent 68%);
+    background: radial-gradient(circle, rgb(var(--theme-amethyst) / 22%), transparent 68%);
     animation-delay: -16s;
     --float-x: 7%;
     --float-y: 10%;
@@ -161,7 +231,7 @@
     bottom: -30%;
     left: 18%;
     width: min(36vw, 32rem);
-    background: radial-gradient(circle, rgb(41 117 86 / 20%), transparent 68%);
+    background: radial-gradient(circle, rgb(var(--theme-emerald) / 20%), transparent 68%);
     animation-delay: -22s;
     --float-x: 10%;
     --float-y: -6%;
@@ -267,6 +337,12 @@
 
   .surface-3d,
   .surface-3d:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .theme-swatch,
+  .theme-swatch:hover {
     transform: none;
     transition: none;
   }
