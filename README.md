@@ -34,7 +34,9 @@ Connect this GitHub repository to a Vercel project. The included `vercel.json` b
 
 - Enable **Email/Password** in Firebase Authentication. Email registrations must verify their address before the app allows access.
 - Set Firebase's server-side password policy to require at least 12 characters; the registration form enforces the same minimum.
-- Keep the checked-in Firestore rules deployed. They restrict user documents to the matching signed-in UID and disallow listing users.
+- Deploy the checked-in `firestore.rules`. They restrict user documents to the matching signed-in UID, disallow listing users, and permit an owner to delete their own document for account deletion.
 - Add the production Vercel hostname to Firebase Authentication's authorized domains.
 
 Passwords are handled by Firebase Authentication and are never written to Firestore or browser storage. The Vercel build deploys the Firebase-backed frontend; Express is used for local development.
+
+Users can permanently remove their account from **Profile → Delete my account**. Deletion requires reauthentication and removes that user's Firestore document, Firebase Authentication account, and local cache.

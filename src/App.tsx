@@ -11,7 +11,7 @@ import ProfileView from './components/ProfileView';
 import Footer from './components/Footer';
 import LoginScreen from './components/LoginScreen';
 import AmbientBackground from './components/AmbientBackground';
-import { auth, getUserDocument, syncUserDocument } from './lib/firebase';
+import { auth, deleteUserAccount, getUserDocument, syncUserDocument } from './lib/firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { AppTheme } from './types';
 
@@ -278,6 +278,21 @@ const handleResetAllData = async () => {
   }
 };
 
+  const handleDeleteAccount = async (password: string) => {
+    if (!user) {
+      throw new Error('No signed-in user is available to delete.');
+    }
+
+    await deleteUserAccount(user, password);
+    for (const dataType of ['profile', 'courses', 'records', 'schedule']) {
+      try {
+        localStorage.removeItem(`flyneo_${dataType}_${user.uid}`);
+      } catch (error) {
+        console.warn(`Could not clear the local ${dataType} cache:`, error);
+      }
+    }
+  };
+
   if (!authResolved) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
@@ -346,6 +361,10 @@ const handleResetAllData = async () => {
               onUpdateProfile={setProfile}
               courses={courses}
               records={records}
+              onDeleteAccount={handleDeleteAccount}
+              requiresPasswordConfirmation={user.providerData.some(
+                ({ providerId }) => providerId === 'password'
+              )}
             />
           )}
         </main>

@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
-import { User, Shield, GraduationCap, Award, Save, BookOpen, LogOut } from 'lucide-react';
+import { FirebaseError } from 'firebase/app';
+import { User, Shield, GraduationCap, Award, Save, BookOpen, LogOut, Trash2 } from 'lucide-react';
 import { UserProfile, Course, AttendanceRecord } from '../types';
 import { signOut } from '../lib/firebase';
 
@@ -8,9 +9,18 @@ interface ProfileViewProps {
   onUpdateProfile: (updated: UserProfile) => void;
   courses: Course[];
   records: AttendanceRecord[];
+  onDeleteAccount: (password: string) => Promise<void>;
+  requiresPasswordConfirmation: boolean;
 }
 
-export default function ProfileView({ profile, onUpdateProfile, courses, records }: ProfileViewProps) {
+export default function ProfileView({
+  profile,
+  onUpdateProfile,
+  courses,
+  records,
+  onDeleteAccount,
+  requiresPasswordConfirmation,
+}: ProfileViewProps) {
   const [name, setName] = useState(profile.name);
   const [email, setEmail] = useState(profile.email);
   const [rollNumber, setRollNumber] = useState(profile.rollNumber);
@@ -18,6 +28,10 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
   const [semester, setSemester] = useState(profile.semester);
   const [targetPercentage, setTargetPercentage] = useState(profile.targetPercentage);
   const [isSaved, setIsSaved] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -42,6 +56,31 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
       localStorage.removeItem('flyneo_schedule');
     } catch (error) {
       console.error("Logout failed", error);
+    }
+  };
+
+  const handleDeleteAccount = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setDeleteError('');
+    setIsDeleting(true);
+    try {
+      await onDeleteAccount(deletePassword);
+    } catch (error) {
+      if (error instanceof FirebaseError && error.code === 'auth/requires-recent-login') {
+        setDeleteError('Please sign out, sign back in, and try deleting your account again.');
+      } else if (error instanceof FirebaseError && (
+        error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password'
+      )) {
+        setDeleteError('The password was not accepted. Check it and try again.');
+      } else if (error instanceof FirebaseError && error.code === 'firestore/permission-denied') {
+        setDeleteError('Firestore is not allowing account deletion yet. The updated security rules must be deployed first.');
+      } else if (error instanceof Error && error.message === 'UNSUPPORTED_AUTH_PROVIDER') {
+        setDeleteError('This sign-in method cannot be reauthenticated for deletion.');
+      } else {
+        setDeleteError('Account deletion failed. Your account is still active; please try again.');
+      }
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -229,6 +268,89 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
           </div>
         </form>
       </div>
+
+      <section className="mt-8 rounded-2xl border border-rose-400/20 bg-rose-400/5 p-5 md:p-6">
+        <h2 className="text-sm font-bold text-rose-200">Delete account</h2>
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
+          Permanently delete your Firebase account and your attendance profile, courses, records, and schedule. This cannot be undone.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setDeleteError('');
+            setShowDeleteDialog(true);
+          }}
+          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-rose-300/25 bg-rose-500/10 px-4 py-2.5 text-xs font-bold text-rose-200 transition hover:border-rose-300/50 hover:bg-rose-500/20"
+        >
+          <Trash2 className="h-4 w-4" aria-hidden="true" />
+          Delete my account
+        </button>
+      </section>
+
+      {showDeleteDialog && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-account-title"
+            className="w-full max-w-md rounded-2xl border border-rose-300/25 bg-slate-900 p-6 shadow-2xl shadow-black/50"
+          >
+            <h2 id="delete-account-title" className="text-lg font-bold text-white">
+              Confirm permanent deletion
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              Your account and all saved attendance data will be permanently removed.
+              {requiresPasswordConfirmation
+                ? ' Enter your current password to confirm it is you.'
+                : ' Google will ask you to verify your identity.'}
+            </p>
+
+            <form onSubmit={handleDeleteAccount} className="mt-5 space-y-4">
+              {requiresPasswordConfirmation && (
+                <label className="block text-xs font-medium text-slate-300">
+                  Current password
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    value={deletePassword}
+                    onChange={(event) => setDeletePassword(event.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-slate-100 outline-none focus:border-rose-300/60 focus:ring-2 focus:ring-rose-300/15"
+                  />
+                </label>
+              )}
+
+              {deleteError && (
+                <p role="alert" className="rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-200">
+                  {deleteError}
+                </p>
+              )}
+
+              <div className="flex justify-end gap-3">
+                <button
+                  type="button"
+                  disabled={isDeleting}
+                  onClick={() => {
+                    setShowDeleteDialog(false);
+                    setDeletePassword('');
+                    setDeleteError('');
+                  }}
+                  className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/5 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isDeleting}
+                  className="rounded-xl border border-rose-300/30 bg-rose-600/80 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isDeleting ? 'Deleting…' : 'Delete permanently'}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

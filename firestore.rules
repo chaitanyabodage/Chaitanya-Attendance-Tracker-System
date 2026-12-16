@@ -43,7 +43,10 @@ service cloud.firestore {
                     // Action: Sync Update
                     incoming().diff(existing()).affectedKeys().hasOnly(['profile', 'courses', 'records', 'schedule', 'updatedAt']);
 
-      allow delete: if false; // Users shouldn't delete their core doc normally
+      allow delete: if isSignedIn() &&
+                    isValidId(userId) &&
+                    request.auth.uid == userId &&
+                    existing().userId == userId;
     }
   }
 }

@@ -1,16 +1,21 @@
 import { initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
   getAuth,
   GoogleAuthProvider,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
   reload,
   sendEmailVerification,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut as fbSignOut,
+  User,
   updateProfile,
 } from 'firebase/auth';
-import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { getFirestore, doc, deleteDoc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { UserProfile, Course, AttendanceRecord, DailySchedule } from '../types';
 
@@ -61,6 +66,29 @@ export const signInWithEmail = async (email: string, password: string) => {
   }
 
   return user;
+};
+
+export const deleteUserAccount = async (user: User, password?: string) => {
+  const hasPasswordProvider = user.providerData.some(({ providerId }) => providerId === 'password');
+  const hasGoogleProvider = user.providerData.some(({ providerId }) => providerId === 'google.com');
+
+  if (hasPasswordProvider) {
+    if (!user.email || !password) {
+      throw new Error('PASSWORD_REQUIRED');
+    }
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+  } else if (hasGoogleProvider) {
+    await reauthenticateWithPopup(user, provider);
+  } else {
+    throw new Error('UNSUPPORTED_AUTH_PROVIDER');
+  }
+
+  const userDocument = doc(db, 'users', user.uid);
+  const documentSnapshot = await getDoc(userDocument);
+  if (documentSnapshot.exists()) {
+    await deleteDoc(userDocument);
+  }
+  await deleteUser(user);
 };
 
 export const signOut = async () => {
