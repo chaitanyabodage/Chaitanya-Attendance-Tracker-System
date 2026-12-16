@@ -56,8 +56,8 @@ export default function HistoryLog({ courses, records, onRemoveRecord }: History
   const datesList = Object.keys(groupedRecords);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 mt-8">
-      <div className="rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 shadow-xl">
+    <div className="view-smooth w-full max-w-4xl mx-auto px-4 mt-8">
+      <div className="surface-3d rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 shadow-xl">
         <div className="flex justify-between items-center pb-4 border-b border-white/10">
           <div className="flex items-center space-x-2">
             <Calendar className="h-5 w-5 text-indigo-400" />
@@ -79,7 +79,7 @@ export default function HistoryLog({ courses, records, onRemoveRecord }: History
         ) : (
           <div className="mt-6 space-y-6">
             {datesList.map((dateStr) => (
-              <div key={dateStr} className="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div key={dateStr} className="surface-3d p-4 rounded-2xl bg-white/5 border border-white/10">
                 <span className="text-xs font-bold text-indigo-400 block mb-3 font-mono">
                   {getFormatDate(dateStr)}
                 </span>

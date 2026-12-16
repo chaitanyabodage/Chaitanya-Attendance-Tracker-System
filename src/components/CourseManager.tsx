@@ -1,16 +1,5 @@
-// @ts-nocheck
-// React typings are not available in the current project configuration.
-// @ts-expect-error Missing declaration file for the React runtime module.
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 
-declare module 'react/jsx-runtime' {
-  export const Fragment: any;
-  export function jsx(...args: any[]): any;
-  export function jsxs(...args: any[]): any;
-}
-
-type FormEvent = { preventDefault: () => void };
-type ChangeEvent = { target: { value: string } };
 import { Plus, Trash2, Edit3, Book, RefreshCw, CheckCircle, ShieldAlert, Sparkles, Clock, Calendar } from 'lucide-react';
 import { Course, AttendanceRecord, DailySchedule } from '../types';
 import { calculateCourseStats, CourseStats } from '../utils/attendance';
@@ -145,12 +134,12 @@ export default function CourseManager({
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 mt-8 space-y-8">
+    <div className="view-smooth w-full max-w-7xl mx-auto px-4 mt-8 space-y-8">
       {/* Upper Grid: Course Forms & Course List */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* 1. Add / Edit Course form */}
-        <div className="rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 shadow-xl flex flex-col justify-between">
+        <div className="surface-3d rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 shadow-xl flex flex-col justify-between">
           <div>
             <h2 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
               <Book className="h-5 w-5 text-indigo-400" />
@@ -169,7 +158,7 @@ export default function CourseManager({
                   type="text"
                   required
                   value={name}
-                  onChange={(e: ChangeEvent) => setName(e.target.value)}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Artificial Intelligence"
                   className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-indigo-400"
                 />
@@ -183,7 +172,7 @@ export default function CourseManager({
                   <input
                     type="text"
                     value={code}
-                    onChange={(e: ChangeEvent) => setCode(e.target.value)}
+                    onChange={(e) => setCode(e.target.value)}
                     placeholder="AIML-301"
                     className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-slate-100 text-sm focus:outline-none focus:border-indigo-400"
                   />
@@ -200,7 +189,7 @@ export default function CourseManager({
                     step="0.5"
                     required
                     value={credits}
-                    onChange={(e: ChangeEvent) => {
+                    onChange={(e) => {
                       const val = e.target.value;
                       if (val === '') {
                         setCredits('');
@@ -226,7 +215,7 @@ export default function CourseManager({
                   max="100"
                   step="5"
                   value={requiredPercentage}
-                  onChange={(e: ChangeEvent) => setRequiredPercentage(parseInt(e.target.value))}
+                  onChange={(e) => setRequiredPercentage(parseInt(e.target.value))}
                   className="w-full accent-indigo-400 bg-white/10 rounded-xl h-2"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
@@ -297,7 +286,7 @@ export default function CourseManager({
         </div>
 
         {/* 2. Course List Grid with interactive details */}
-        <div className="lg:col-span-2 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between shadow-xl">
+        <div className="surface-3d lg:col-span-2 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between shadow-xl">
           <div>
             <div className="flex justify-between items-center pb-4 border-b border-white/10">
               <div>
@@ -317,7 +306,7 @@ export default function CourseManager({
                 type="text"
                 placeholder="Search subjects by name or code..."
                 value={searchQuery}
-                onChange={(e: ChangeEvent) => setSearchQuery(e.target.value)}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2 text-slate-100 text-xs focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 transition-all duration-300"
               />
             </div>
@@ -493,7 +482,7 @@ export default function CourseManager({
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6">
           {/* Add Lecture Slot Form */}
-          <div className="lg:col-span-1 p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
+          <div className="surface-3d lg:col-span-1 p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
             <div>
               <h3 className="text-sm font-bold text-slate-200 flex items-center space-x-1.5 mb-3">
                 <Clock className="h-4 w-4 text-indigo-400" />
@@ -510,7 +499,7 @@ export default function CourseManager({
                     <label className="block text-slate-400 mb-1 font-medium">Day of Week</label>
                     <select
                       value={selectedDay}
-                      onChange={(e: ChangeEvent) => setSelectedDay(parseInt(e.target.value))}
+                      onChange={(e) => setSelectedDay(parseInt(e.target.value))}
                       className="w-full bg-slate-900/80 border border-white/10 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-400"
                     >
                       {DAYS_OF_WEEK.map((d) => (
@@ -525,7 +514,7 @@ export default function CourseManager({
                     <label className="block text-slate-400 mb-1 font-medium">Associated Subject</label>
                     <select
                       value={slotCourseId}
-                      onChange={(e: ChangeEvent) => setSlotCourseId(e.target.value)}
+                      onChange={(e) => setSlotCourseId(e.target.value)}
                       className="w-full bg-slate-900/80 border border-white/10 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-400"
                     >
                       {courses.map((c) => (
@@ -543,7 +532,7 @@ export default function CourseManager({
                       required
                       placeholder="e.g. 09:00 AM - 10:00 AM"
                       value={slotTime}
-                      onChange={(e: ChangeEvent) => setSlotTime(e.target.value)}
+                      onChange={(e) => setSlotTime(e.target.value)}
                       className="w-full bg-slate-900/80 border border-white/10 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-400"
                     />
                   </div>

@@ -1,4 +1,4 @@
-import { Course, DailySchedule } from '../types';
+import { AttendanceRecord, Course, DailySchedule } from '../types';
 
 export const DEFAULT_COURSES: Course[] = [
   {
@@ -128,7 +128,7 @@ export const DEFAULT_SCHEDULE: DailySchedule[] = [
 ];
 
 // Seeded exact historical tracking up until Test 1 as per college attendance rules
-export const DEFAULT_RECORDS = [
+export const DEFAULT_RECORDS: AttendanceRecord[] = [
   // Before Aug 3rd: Absent
   { id: 'rec-1', courseId: 'course-odemc', date: '2026-07-20', status: 'absent' },
   { id: 'rec-2', courseId: 'course-odemc', date: '2026-07-21', status: 'absent' },

@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chaitanya Attendance Tracker
 
-# Run and deploy your AI Studio app
+The app uses React and Vite for its frontend, Firebase for sign-in and cloud data, and an Express server for local development. npm is the package manager.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/0af7c3b6-1f8f-4710-87e5-a908871afdb8
+From the repository folder:
 
-## Run Locally
+```sh
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Open [http://localhost:3000](http://localhost:3000).
 
+## Verify and build
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm run lint
+npm run build
+```
+
+The local Express production server can be started after building:
+
+```sh
+npm start
+```
+
+## Deploy to Vercel
+
+Connect this GitHub repository to a Vercel project. The included `vercel.json` builds the Vite frontend into `dist`. Firebase handles cloud storage and authentication; add the deployed Vercel hostname to Firebase Authentication's authorized domains to enable Google sign-in there.

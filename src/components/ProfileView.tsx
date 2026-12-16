@@ -1,5 +1,3 @@
-// @ts-nocheck React type declarations are not currently installed in the project.
-// @ts-ignore TS7016: use the runtime React module until @types/react is added.
 import { useState, FormEvent } from 'react';
 import { User, Shield, GraduationCap, Award, Save, BookOpen, LogOut } from 'lucide-react';
 import { UserProfile, Course, AttendanceRecord } from '../types';
@@ -56,9 +54,9 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
   const overallAttendance = totalActiveLogs > 0 ? Math.round((presentCount / totalActiveLogs) * 100) : 100;
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4" id="profile-container">
+    <div className="view-smooth w-full max-w-4xl mx-auto px-4" id="profile-container">
       {/* Visual Header Banner */}
-      <div className="relative rounded-3xl overflow-hidden bg-linear-to-r from-indigo-950 via-slate-900 to-indigo-900 border border-white/10 p-8 mb-8 shadow-2xl">
+      <div className="surface-3d relative rounded-3xl overflow-hidden bg-linear-to-r from-indigo-950 via-slate-900 to-indigo-900 border border-white/10 p-8 mb-8 shadow-2xl">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.15),transparent_60%)]" />
         
         {/* Logout Button */}
@@ -100,7 +98,7 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {/* Metric Cards */}
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
+        <div className="surface-3d rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
           <div className="p-3.5 rounded-xl bg-indigo-500/10 text-indigo-400">
             <BookOpen className="h-5 w-5" />
           </div>
@@ -110,7 +108,7 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
+        <div className="surface-3d rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
           <div className="p-3.5 rounded-xl bg-blue-500/10 text-blue-400">
             <Award className="h-5 w-5" />
           </div>
@@ -120,7 +118,7 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
+        <div className="surface-3d rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center space-x-4 backdrop-blur-md shadow-md">
           <div className="p-3.5 rounded-xl bg-emerald-500/10 text-emerald-400">
             <Shield className="h-5 w-5" />
           </div>
@@ -134,7 +132,7 @@ export default function ProfileView({ profile, onUpdateProfile, courses, records
       </div>
 
       {/* Account Management Form */}
-      <div className="rounded-3xl bg-white/5 border border-white/10 p-6 md:p-8 backdrop-blur-xl shadow-2xl">
+      <div className="surface-3d rounded-3xl bg-white/5 border border-white/10 p-6 md:p-8 backdrop-blur-xl shadow-2xl">
         <div className="flex items-center space-x-2.5 mb-6 pb-4 border-b border-white/10">
           <User className="h-5 w-5 text-indigo-400" />
           <h2 className="text-lg font-extrabold text-slate-100 tracking-wide">Account Settings & Details</h2>

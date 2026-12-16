@@ -5,7 +5,7 @@ import firebaseConfig from '../../firebase-applet-config.json';
 import { UserProfile, Course, AttendanceRecord, DailySchedule } from '../types';
 
 export const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = getFirestore(app);
 export const auth = getAuth();
 
 export const provider = new GoogleAuthProvider();

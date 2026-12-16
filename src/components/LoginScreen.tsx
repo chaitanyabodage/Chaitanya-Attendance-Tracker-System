@@ -1,9 +1,6 @@
-/** @jsxRuntime classic */
-// React is required at runtime for the classic JSX transform; this project does not ship React typings.
-// @ts-ignore
-import * as React from 'react';
 import { ShieldCheck, BookOpen } from 'lucide-react';
 import { signInWithGoogle } from '../lib/firebase';
+import AmbientBackground from './AmbientBackground';
 
 export default function LoginScreen() {
   const handleLogin = async () => {
@@ -15,8 +12,9 @@ export default function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-900 border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+    <div className="luxury-canvas relative isolate min-h-screen flex flex-col items-center justify-center p-4">
+      <AmbientBackground />
+      <div className="surface-3d relative z-10 max-w-md w-full bg-slate-900 border border-white/10 rounded-3xl p-8 shadow-2xl overflow-hidden">
         {/* Decorative Background */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.15),transparent_50%)] pointer-events-none" />     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.1),transparent_50%)] pointer-events-none" />
         

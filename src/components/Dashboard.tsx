@@ -1,42 +1,30 @@
-// The project does not include React's type declarations, so suppress the
-// generated JSX runtime type error for this component until they are added.
-// @ts-nocheck
-import { GraduationCap, AlertCircle, CheckCircle2, Award, Calendar, ChevronRight, Info } from 'lucide-react';
-import { Course, AttendanceRecord } from '../types';
+import { GraduationCap, AlertCircle, CheckCircle2, Award, Calendar, ChevronRight, Info, BookOpen, ArrowUpRight } from 'lucide-react';
+import { Course, AttendanceRecord, DailySchedule } from '../types';
 import { calculateOverallStats, calculateCourseStats } from '../utils/attendance';
 import StatsCard from './StatsCard';
-
-declare module 'react/jsx-runtime' {
-  export const jsx: any;
-  export const jsxs: any;
-  export const Fragment: any;
-}
-
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      [elementName: string]: any;
-    }
-  }
-}
 
 interface DashboardProps {
   courses: Course[];
   records: AttendanceRecord[];
+  schedule: DailySchedule[];
   setCurrentTab: (tab: string) => void;
 }
 
-export default function Dashboard({ courses, records, setCurrentTab }: DashboardProps) {
+export default function Dashboard({ courses, records, schedule, setCurrentTab }: DashboardProps) {
   const overallStats = calculateOverallStats(courses, records);
   const courseStatsList = courses.map((c) => calculateCourseStats(c, records));
 
   const criticalCourses = courseStatsList.filter((s) => s.status === 'critical');
   const warningCourses = courseStatsList.filter((s) => s.status === 'warning');
+  const now = new Date();
+  const todayDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const todaySchedule = schedule.find((day) => day.dayOfWeek === now.getDay());
+  const todaysRecords = records.filter((record) => record.date === todayDate);
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 mt-6">
+    <div className="view-smooth w-full max-w-7xl mx-auto px-4 mt-6">
       {/* Hero Welcome Banner */}
-  <div className="relative overflow-hidden rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-8 md:p-12 mb-8 flex flex-col justify-between shadow-2xl">
+  <div className="surface-3d relative overflow-hidden rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-8 md:p-12 mb-8 flex flex-col justify-between shadow-2xl">
         <div className="absolute top-0 right-0 h-96 w-96 bg-linear-to-br from-indigo-600/10 to-blue-600/5 rounded-full filter blur-3xl animate-pulse" />
         
         <div className="relative z-10">
@@ -72,13 +60,71 @@ export default function Dashboard({ courses, records, setCurrentTab }: Dashboard
         </div>
       </div>
 
+      <section aria-label="Quick insights" className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <button
+          type="button"
+          onClick={() => setCurrentTab('logger')}
+          className="insight-widget insight-widget--cyan group"
+        >
+          <span className="flex items-center justify-between">
+            <Calendar className="h-5 w-5 text-cyan-200" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-cyan-100/60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+          </span>
+          <span className="mt-5 text-3xl font-bold text-white">{todaySchedule?.slots.length ?? 0}</span>
+          <span className="mt-1 text-sm font-semibold text-slate-100">Classes today</span>
+          <span className="mt-1 text-xs text-slate-400">Open the daily log</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCurrentTab('calendar')}
+          className="insight-widget insight-widget--violet group"
+        >
+          <span className="flex items-center justify-between">
+            <CheckCircle2 className="h-5 w-5 text-violet-200" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-violet-100/60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+          </span>
+          <span className="mt-5 text-3xl font-bold text-white">{todaysRecords.length}</span>
+          <span className="mt-1 text-sm font-semibold text-slate-100">Entries today</span>
+          <span className="mt-1 text-xs text-slate-400">View attendance history</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCurrentTab('courses')}
+          className="insight-widget insight-widget--rose group"
+        >
+          <span className="flex items-center justify-between">
+            <AlertCircle className="h-5 w-5 text-rose-200" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-rose-100/60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+          </span>
+          <span className="mt-5 text-3xl font-bold text-white">{criticalCourses.length + warningCourses.length}</span>
+          <span className="mt-1 text-sm font-semibold text-slate-100">Courses to watch</span>
+          <span className="mt-1 text-xs text-slate-400">{criticalCourses.length} critical · {warningCourses.length} near target</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCurrentTab('courses')}
+          className="insight-widget insight-widget--emerald group"
+        >
+          <span className="flex items-center justify-between">
+            <BookOpen className="h-5 w-5 text-emerald-200" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-emerald-100/60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+          </span>
+          <span className="mt-5 text-3xl font-bold text-white">{courses.length}</span>
+          <span className="mt-1 text-sm font-semibold text-slate-100">Active courses</span>
+          <span className="mt-1 text-xs text-slate-400">{overallStats.totalCredits} credits registered</span>
+        </button>
+      </section>
+
       {/* Main stats layout */}
       <StatsCard stats={overallStats} />
 
       {/* Course Progress Dashboard & Bunk Advisory */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
         {/* Left/Middle Column - Course-wise status */}
-        <div className="lg:col-span-2 rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-6 shadow-xl">
+        <div className="surface-3d lg:col-span-2 rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-6 shadow-xl">
           <div className="flex justify-between items-center pb-4 border-b border-white/10">
             <h2 className="text-lg font-bold text-slate-100">Subject-Wise Analytics</h2>
             <span className="text-xs text-slate-400 font-mono">Weighted by credits</span>
@@ -152,7 +198,7 @@ export default function Dashboard({ courses, records, setCurrentTab }: Dashboard
         {/* Right Column - Bunk Strategy Advisor */}
         <div className="flex flex-col space-y-6">
           {/* Smart Advisor Card */}
-          <div className="rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-6 shadow-xl flex flex-col justify-between flex-1">
+          <div className="surface-3d rounded-3xl backdrop-blur-xl bg-white/5 border border-white/10 p-6 shadow-xl flex flex-col justify-between flex-1">
             <div>
               <h2 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
                 <Award className="h-5 w-5 text-indigo-400" />

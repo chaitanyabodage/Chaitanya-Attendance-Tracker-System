@@ -1,6 +1,4 @@
 // React's type declarations are unavailable in the current project setup.
-// @ts-nocheck -- suppress JSX runtime type resolution until React types are installed.
-// @ts-ignore -- keep this file buildable until @types/react is installed.
 import { useState, useEffect } from 'react';
 import { Course, AttendanceRecord, DailySchedule, UserProfile } from './types';
 import { DEFAULT_COURSES, DEFAULT_SCHEDULE, DEFAULT_RECORDS } from './data/defaultCourses';
@@ -12,6 +10,7 @@ import HistoryLog from './components/HistoryLog';
 import ProfileView from './components/ProfileView';
 import Footer from './components/Footer';
 import LoginScreen from './components/LoginScreen';
+import AmbientBackground from './components/AmbientBackground';
 import { auth, getUserDocument, syncUserDocument } from './lib/firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
 
@@ -213,40 +212,44 @@ export default function App() {
       })
     );
   };
+const handleResetAllData = async () => {
+  try {
+    if (!user) return;
 
-  const handleResetAllData = async () => {
-    try {
-      setSyncStatus('saving');
-      
-      const fullWeek = [0, 1, 2, 3, 4, 5, 6].map((dayNum) => {
-        const defaultDay = DEFAULT_SCHEDULE.find((s) => s.dayOfWeek === dayNum);
-        return defaultDay || { dayOfWeek: dayNum, slots: [] };
-      });
-      
-      if (user) {
-        await syncUserDocument(
-          user.uid,
-          profile,
-          DEFAULT_COURSES,
-          DEFAULT_RECORDS as AttendanceRecord[],
-          fullWeek
-        );
-      }
-      
-      localStorage.removeItem(`flyneo_courses_${user?.uid}`);
-      localStorage.removeItem(`flyneo_records_${user?.uid}`);
-      localStorage.removeItem(`flyneo_schedule_${user?.uid}`);
-      localStorage.removeItem(`flyneo_profile_${user?.uid}`);
-      setCourses(DEFAULT_COURSES);
-      setRecords(DEFAULT_RECORDS);
-      setSchedule(fullWeek);
-      setSyncStatus('synced');
-      setCurrentTab('dashboard');
-    } catch (err) {
-      console.error('Failed to reset database:', err);
-      setSyncStatus('error');
-    }
-  };
+    setSyncStatus('saving');
+
+    // Reset ONLY the currently signed-in user's
+    // attendance/course/schedule data.
+    const emptyWeek: DailySchedule[] = [0, 1, 2, 3, 4, 5, 6].map((dayOfWeek) => ({
+      dayOfWeek,
+      slots: [],
+    }));
+
+    await syncUserDocument(
+      user.uid,
+      profile,
+      [],
+      [],
+      emptyWeek
+    );
+
+    // Clear only this user's local cache.
+    localStorage.removeItem(`flyneo_courses_${user.uid}`);
+    localStorage.removeItem(`flyneo_records_${user.uid}`);
+    localStorage.removeItem(`flyneo_schedule_${user.uid}`);
+    localStorage.removeItem(`flyneo_profile_${user.uid}`);
+
+    setCourses([]);
+    setRecords([]);
+    setSchedule(emptyWeek);
+
+    setSyncStatus('synced');
+    setCurrentTab('dashboard');
+  } catch (err) {
+    console.error('Failed to reset database:', err);
+    setSyncStatus('error');
+  }
+};
 
   if (!authResolved) {
     return (
@@ -261,12 +264,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-indigo-500/20 selection:text-indigo-300">
-      {/* Decorative radial gradients for background styling */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600/15 rounded-full blur-[150px]" />
-      </div>
+    <div className="luxury-canvas min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500/20 selection:text-indigo-300">
+      <AmbientBackground />
 
       <div className="relative z-10 flex-1 flex flex-col">
         {/* Navigation Floating Header */}
@@ -277,7 +276,7 @@ export default function App() {
         {/* Dynamic Inner Tab Content */}
         <main className="flex-1 pb-12">
           {currentTab === 'dashboard' && (
-            <Dashboard courses={courses} records={records} setCurrentTab={setCurrentTab} />
+            <Dashboard courses={courses} records={records} schedule={schedule} setCurrentTab={setCurrentTab} />
           )}
 
           {currentTab === 'logger' && (

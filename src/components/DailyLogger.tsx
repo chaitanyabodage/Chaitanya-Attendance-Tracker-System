@@ -1,7 +1,3 @@
-// React's type declarations are not available in the current project setup.
-// @ts-nocheck
-// Keep the runtime import while suppressing the resulting declaration warning.
-// @ts-ignore
 import { useState } from 'react';
 import { Calendar as CalendarIcon, Check, X, Minus, Info, AlertCircle, Sparkles } from 'lucide-react';
 import { Course, AttendanceRecord, DailySchedule } from '../types';
@@ -68,9 +64,9 @@ export default function DailyLogger({ courses, records, schedule, onAddRecord, o
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="view-smooth w-full max-w-7xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Date Picker Card */}
-      <div className="rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between hover:border-white/20 transition-all duration-300 shadow-xl">
+      <div className="surface-3d rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between hover:border-white/20 transition-all duration-300 shadow-xl">
         <div>
           <h2 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
             <CalendarIcon className="h-5 w-5 text-indigo-400" />
@@ -102,7 +98,7 @@ export default function DailyLogger({ courses, records, schedule, onAddRecord, o
       </div>
 
       {/* Lectures List for Selected Day */}
-      <div className="lg:col-span-2 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between shadow-xl">
+      <div className="surface-3d lg:col-span-2 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between shadow-xl">
         <div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-white/10">
             <div>

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { Calendar, BookOpen, BarChart2, CheckSquare, Cloud, CloudOff, RefreshCw, User } from 'lucide-react';
 
 interface NavbarProps {
@@ -18,7 +17,7 @@ export default function Navbar({ currentTab, setCurrentTab, syncStatus }: Navbar
 
   return (
     <header className="sticky top-4 z-50 w-full max-w-7xl mx-auto px-4">
-      <nav className="flex items-center justify-between rounded-3xl bg-white/5 border border-white/10 shadow-2xl backdrop-blur-xl px-6 py-4 transition-all duration-300">
+      <nav className="surface-3d flex items-center justify-between rounded-3xl bg-white/5 border border-white/10 shadow-2xl backdrop-blur-xl px-6 py-4 transition-all duration-300">
         {/* Brand logo with subtle neon glow */}
         <div className="flex items-center space-x-2">
           <div className="h-3 w-3 rounded-full bg-indigo-400 shadow-[0_0_12px_rgba(129,140,248,0.5)] animate-pulse" />
@@ -95,7 +94,7 @@ export default function Navbar({ currentTab, setCurrentTab, syncStatus }: Navbar
       </nav>
 
       {/* Mobile Nav Bar - Bottom aligned or simple horizontal scroll for mobile */}
-      <div className="md:hidden flex justify-around mt-3 bg-white/5 border border-white/10 rounded-2xl p-2 backdrop-blur-md shadow-xl">
+      <div className="surface-3d md:hidden flex justify-around mt-3 bg-white/5 border border-white/10 rounded-2xl p-2 backdrop-blur-md shadow-xl">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = currentTab === tab.id;

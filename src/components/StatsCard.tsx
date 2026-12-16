@@ -1,4 +1,3 @@
-// @ts-nocheck React's JSX runtime declaration is missing from the current project dependencies.
 import { CheckCircle2, XCircle, AlertTriangle } from 'lucide-react';
 import { OverallStats } from '../utils/attendance';
 
@@ -40,11 +39,10 @@ export default function StatsCard({ stats }: StatsCardProps) {
   const config = getStatusConfig(stats.status);
   const StatusIcon = config.icon;
 
-  // @ts-ignore React's JSX runtime declaration is missing from the current project dependencies.
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-5 w-full max-w-7xl mx-auto px-4 mt-8">
       {/* 1. Credit-Weighted Attendance Meter */}
-      <div className="relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] shadow-xl">
+      <div className="surface-3d relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-indigo-500/20 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] shadow-xl">
         <div className="absolute top-0 right-0 h-32 w-32 bg-indigo-600/10 rounded-full filter blur-3xl group-hover:bg-indigo-600/15 transition-all duration-300" />
         
         <div>
@@ -73,7 +71,7 @@ export default function StatsCard({ stats }: StatsCardProps) {
       </div>
 
       {/* 2. Overall Status */}
-      <div className={`relative group overflow-hidden rounded-3xl border p-6 flex flex-col justify-between transition-all duration-300 ${config.glow} ${config.bg} shadow-xl`}>
+      <div className={`surface-3d relative group overflow-hidden rounded-3xl border p-6 flex flex-col justify-between transition-all duration-300 ${config.glow} ${config.bg} shadow-xl`}>
         <div className="absolute top-0 right-0 h-32 w-32 bg-white/2 rounded-full filter blur-3xl" />
         
         <div>
@@ -102,7 +100,7 @@ export default function StatsCard({ stats }: StatsCardProps) {
       </div>
 
       {/* 3. Class Counts */}
-      <div className="relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-white/20 shadow-xl">
+      <div className="surface-3d relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-white/20 shadow-xl">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Lecture Metrics
@@ -131,7 +129,7 @@ export default function StatsCard({ stats }: StatsCardProps) {
       </div>
 
       {/* 4. Active Credits */}
-      <div className="relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-blue-500/20 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] shadow-xl">
+      <div className="surface-3d relative group overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-blue-500/20 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] shadow-xl">
         <div className="absolute top-0 right-0 h-32 w-32 bg-blue-600/10 rounded-full filter blur-3xl group-hover:bg-blue-600/15 transition-all duration-300" />
         
         <div>

@@ -1,5 +1,3 @@
-// The project currently lacks React's JSX runtime type declarations.
-// @ts-nocheck
 import { Heart } from 'lucide-react';
 
 export default function Footer() {
